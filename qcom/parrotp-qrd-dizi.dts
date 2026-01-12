@@ -1,0 +1,14 @@
+/dts-v1/;
+/plugin/;
+
+#include "parrotp.dtsi"
+#include "parrotp-qrd.dtsi"
+#include "dizi-sm7435.dtsi"
+#include "camera/dizi-camera-sensor-qrd.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Parrot QRD, DIZI";
+	compatible = "qcom,parrotp-qrd", "qcom,parrotp", "qcom,qrd";
+	qcom,msm-id = <638 0x10000>;
+	qcom,board-id = <0x2000B 1>;
+};

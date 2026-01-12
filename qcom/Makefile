@@ -840,3 +840,4 @@ always-y	:= $(dtb-y)
 subdir-y	:= $(dts-dirs)
 subdir-y	+= audio camera cvp display eva mmrm video
 clean-files	:= *.dtb *.dtbo
+dtbo-$(CONFIG_ARCH_PARROT) += parrotp-qrd-dizi.dtbo

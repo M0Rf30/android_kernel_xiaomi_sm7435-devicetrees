@@ -1,0 +1,335 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (c) 2024, The LineageOS Project. All rights reserved.
+ * Copyright (c) 2024, Xiaomi Inc. All rights reserved.
+ */
+
+/*
+ * Dizi (POCO Pad) Pin Control Configuration
+ */
+
+&tlmm {
+	/*
+	 * FM Radio Interrupt Pin
+	 */
+	fm_int_default: fm_int_default {
+		mux {
+			pins = "gpio105";
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio105";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+	
+	/*
+	 * Hall Sensor (Lid Detection)
+	 */
+	hall_int_default: hall_int_default {
+		mux {
+			pins = "gpio65";
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio65";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+	
+	/*
+	 * Rear Camera GPIOs
+	 */
+	cam_sensor_mclk0_active: cam_sensor_mclk0_active {
+		mux {
+			pins = "gpio39";
+			function = "cam_mclk";
+		};
+		
+		config {
+			pins = "gpio39";
+			drive-strength = <4>;
+			bias-disable;
+		};
+	};
+	
+	cam_sensor_mclk0_suspend: cam_sensor_mclk0_suspend {
+		mux {
+			pins = "gpio39";
+			function = "cam_mclk";
+		};
+		
+		config {
+			pins = "gpio39";
+			drive-strength = <2>;
+			bias-pull-down;
+		};
+	};
+	
+	cam_sensor_active_rst0: cam_sensor_active_rst0 {
+		mux {
+			pins = "gpio44";
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio44";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+	
+	cam_sensor_suspend_rst0: cam_sensor_suspend_rst0 {
+		mux {
+			pins = "gpio44";
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio44";
+			drive-strength = <2>;
+			bias-pull-down;
+			output-low;
+		};
+	};
+	
+	/*
+	 * Front Camera GPIOs
+	 */
+	cam_sensor_mclk2_active: cam_sensor_mclk2_active {
+		mux {
+			pins = "gpio40";
+			function = "cam_mclk";
+		};
+		
+		config {
+			pins = "gpio40";
+			drive-strength = <4>;
+			bias-disable;
+		};
+	};
+	
+	cam_sensor_mclk2_suspend: cam_sensor_mclk2_suspend {
+		mux {
+			pins = "gpio40";
+			function = "cam_mclk";
+		};
+		
+		config {
+			pins = "gpio40";
+			drive-strength = <2>;
+			bias-pull-down;
+		};
+	};
+	
+	cam_sensor_active_rst1: cam_sensor_active_rst1 {
+		mux {
+			pins = "gpio45";
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio45";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+	
+	cam_sensor_suspend_rst1: cam_sensor_suspend_rst1 {
+		mux {
+			pins = "gpio45";
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio45";
+			drive-strength = <2>;
+			bias-pull-down;
+			output-low;
+		};
+	};
+	
+	/*
+	 * Display Panel GPIOs
+	 */
+	pmx_sde_te {
+		sde_te_active: sde_te_active {
+			mux {
+				pins = "gpio86"; // Placeholder - update from DTS
+				function = "mdp_vsync";
+			};
+			
+			config {
+				pins = "gpio86";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+		
+		sde_te_suspend: sde_te_suspend {
+			mux {
+				pins = "gpio86";
+				function = "mdp_vsync";
+			};
+			
+			config {
+				pins = "gpio86";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+	};
+	
+	pmx_sde_reset {
+		sde_reset_active: sde_reset_active {
+			mux {
+				pins = "gpio85"; // Placeholder - update from DTS
+				function = "gpio";
+			};
+			
+			config {
+				pins = "gpio85";
+				drive-strength = <8>;
+				bias-disable;
+			};
+		};
+		
+		sde_reset_suspend: sde_reset_suspend {
+			mux {
+				pins = "gpio85";
+				function = "gpio";
+			};
+			
+			config {
+				pins = "gpio85";
+				drive-strength = <2>;
+				bias-pull-down;
+				output-low;
+			};
+		};
+	};
+	
+	/*
+	 * Touch Panel GPIOs
+	 */
+	ts_int_active: ts_int_active {
+		mux {
+			pins = "gpio22"; // Placeholder - update from DTS
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio22";
+			drive-strength = <8>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+	
+	ts_int_suspend: ts_int_suspend {
+		mux {
+			pins = "gpio22";
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio22";
+			drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+	
+	ts_reset_active: ts_reset_active {
+		mux {
+			pins = "gpio21"; // Placeholder - update from DTS
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio21";
+			drive-strength = <8>;
+			bias-pull-up;
+		};
+	};
+	
+	ts_reset_suspend: ts_reset_suspend {
+		mux {
+			pins = "gpio21";
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio21";
+			drive-strength = <2>;
+			bias-pull-down;
+		};
+	};
+	
+	/*
+	 * SD Card GPIOs
+	 */
+	sdc2_cd_on: sdc2_cd_on {
+		mux {
+			pins = "gpio91"; // Placeholder - update from DTS
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio91";
+			drive-strength = <2>;
+			bias-pull-up;
+		};
+	};
+	
+	sdc2_cd_off: sdc2_cd_off {
+		mux {
+			pins = "gpio91";
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio91";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+	
+	/*
+	 * USB GPIOs
+	 */
+	usb_id_default: usb_id_default {
+		mux {
+			pins = "gpio90"; // Placeholder - update from DTS
+			function = "gpio";
+		};
+		
+		config {
+			pins = "gpio90";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+};
+
+/*
+ * PMK8350 GPIO Configuration (Volume Keys)
+ */
+&pmk8350_gpios {
+	key_vol_up_default: key_vol_up_default {
+		pins = "gpio1";
+		function = "normal";
+		input-enable;
+		bias-pull-up;
+		power-source = <0>;
+	};
+};

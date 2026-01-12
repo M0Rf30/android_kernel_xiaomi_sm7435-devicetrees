@@ -1,0 +1,198 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (c) 2024, The LineageOS Project. All rights reserved.
+ * Copyright (c) 2024, Xiaomi Inc. All rights reserved.
+ */
+
+/*
+ * Dizi (POCO Pad) Camera Sensor Configuration
+ * 
+ * Rear Camera: GalaxyCore GC08A3 (8MP)
+ * Front Camera: OmniVision OV08D10 (8MP)
+ */
+
+&cci0 {
+	actuator_rear: qcom,actuator@0 {
+		cell-index = <0>;
+		compatible = "qcom,actuator";
+		cci-device = <0>;
+		cci-master = <0>;
+		cam_vaf-supply = <&pm8010e_l4>;
+		regulator-names = "cam_vaf";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <2800000>;
+		rgltr-max-voltage = <2800000>;
+		rgltr-load-current = <100000>;
+		status = "okay";
+	};
+	
+	eeprom_rear: qcom,eeprom@0 {
+		cell-index = <0>;
+		compatible = "qcom,eeprom";
+		cam_vio-supply = <&pm8010e_l1>;
+		cam_vana-supply = <&pm7325b_l28>;
+		cam_vdig-supply = <&pm7325b_l15>;
+		cam_clk-supply = <&cam_cc_camss_top_gdsc>;
+		cam_vaf-supply = <&pm8010e_l4>;
+		regulator-names = "cam_vio", "cam_vana", "cam_vdig", "cam_clk", "cam_vaf";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 2800000 1100000 0 2800000>;
+		rgltr-max-voltage = <1800000 2800000 1100000 0 2800000>;
+		rgltr-load-current = <10000 52000 140000 0 100000>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk0_active
+		             &cam_sensor_active_rst0>;
+		pinctrl-1 = <&cam_sensor_mclk0_suspend
+		             &cam_sensor_suspend_rst0>;
+		gpios = <&tlmm 39 0>,  // MCLK0
+		        <&tlmm 44 0>;  // RESET
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK0", "CAM_RESET0";
+		cci-device = <0>;
+		cci-master = <0>;
+		clocks = <&camcc CAM_CC_MCLK0_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "okay";
+	};
+	
+	eeprom_front: qcom,eeprom@1 {
+		cell-index = <1>;
+		compatible = "qcom,eeprom";
+		cam_vio-supply = <&pm8010e_l1>;
+		cam_vana-supply = <&pm7325b_l28>;
+		cam_vdig-supply = <&pm7325b_l15>;
+		cam_clk-supply = <&cam_cc_camss_top_gdsc>;
+		regulator-names = "cam_vio", "cam_vana", "cam_vdig", "cam_clk";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 2800000 1100000 0>;
+		rgltr-max-voltage = <1800000 2800000 1100000 0>;
+		rgltr-load-current = <10000 52000 140000 0>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk2_active
+		             &cam_sensor_active_rst1>;
+		pinctrl-1 = <&cam_sensor_mclk2_suspend
+		             &cam_sensor_suspend_rst1>;
+		gpios = <&tlmm 40 0>,  // MCLK2
+		        <&tlmm 45 0>;  // RESET
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK2", "CAM_RESET1";
+		cci-device = <0>;
+		cci-master = <1>;
+		clocks = <&camcc CAM_CC_MCLK2_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "okay";
+	};
+	
+	/*
+	 * Rear Camera Sensor - GalaxyCore GC08A3
+	 * 8MP, 1/4" sensor
+	 * 1.12µm pixel size
+	 */
+	qcom,cam-sensor0 {
+		cell-index = <0>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <0>;
+		sensor-position-roll = <90>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		actuator-src = <&actuator_rear>;
+		led-flash-src = <&led_flash_rear>;
+		eeprom-src = <&eeprom_rear>;
+		cam_vio-supply = <&pm8010e_l1>;
+		cam_vana-supply = <&pm7325b_l28>;
+		cam_vdig-supply = <&pm7325b_l15>;
+		cam_clk-supply = <&cam_cc_camss_top_gdsc>;
+		cam_vaf-supply = <&pm8010e_l4>;
+		regulator-names = "cam_vio", "cam_vana", "cam_vdig", "cam_clk", "cam_vaf";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 2800000 1100000 0 2800000>;
+		rgltr-max-voltage = <1800000 2800000 1100000 0 2800000>;
+		rgltr-load-current = <10000 52000 140000 0 100000>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk0_active
+		             &cam_sensor_active_rst0>;
+		pinctrl-1 = <&cam_sensor_mclk0_suspend
+		             &cam_sensor_suspend_rst0>;
+		gpios = <&tlmm 39 0>,  // MCLK0
+		        <&tlmm 44 0>;  // RESET
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK0", "CAM_RESET0";
+		cci-device = <0>;
+		cci-master = <0>;
+		clocks = <&camcc CAM_CC_MCLK0_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "okay";
+	};
+	
+	/*
+	 * Front Camera Sensor - OmniVision OV08D10
+	 * 8MP, 1/4" sensor
+	 * 1.12µm pixel size
+	 */
+	qcom,cam-sensor1 {
+		cell-index = <1>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <2>;
+		sensor-position-roll = <270>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <0>;
+		eeprom-src = <&eeprom_front>;
+		cam_vio-supply = <&pm8010e_l1>;
+		cam_vana-supply = <&pm7325b_l28>;
+		cam_vdig-supply = <&pm7325b_l15>;
+		cam_clk-supply = <&cam_cc_camss_top_gdsc>;
+		regulator-names = "cam_vio", "cam_vana", "cam_vdig", "cam_clk";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 2800000 1100000 0>;
+		rgltr-max-voltage = <1800000 2800000 1100000 0>;
+		rgltr-load-current = <10000 52000 140000 0>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk2_active
+		             &cam_sensor_active_rst1>;
+		pinctrl-1 = <&cam_sensor_mclk2_suspend
+		             &cam_sensor_suspend_rst1>;
+		gpios = <&tlmm 40 0>,  // MCLK2
+		        <&tlmm 45 0>;  // RESET
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK2", "CAM_RESET1";
+		cci-device = <0>;
+		cci-master = <1>;
+		clocks = <&camcc CAM_CC_MCLK2_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "okay";
+	};
+};
+
+/*
+ * LED Flash (if present) - update based on actual hardware
+ */
+&soc {
+	led_flash_rear: qcom,camera-flash@0 {
+		cell-index = <0>;
+		compatible = "qcom,camera-flash";
+		flash-source = <&pm7250b_flash0 &pm7250b_flash1>;
+		torch-source = <&pm7250b_torch0 &pm7250b_torch1>;
+		switch-source = <&pm7250b_switch0>;
+		status = "disabled"; // Enable if flash hardware is confirmed
+	};
+};
